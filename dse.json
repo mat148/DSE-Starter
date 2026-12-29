@@ -1,0 +1,8 @@
+{
+  "api": 1,
+  "id": "trail-counter",
+  "name": "Trail Counter",
+  "version": "1.0.0",
+  "description": "Count moves and request one zorkmid every fifth move.",
+  "permissions": ["player.gold"]
+}
