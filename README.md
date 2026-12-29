@@ -1,6 +1,8 @@
 # DSE Starter · Trail Counter 1.0.0
 
-Use this example to build a first Lua mod. It records movement events and requests one zorkmid on every fifth recorded move. The only permission is **player.gold**. It has no custom interface, required DLC-specific item or companion XML package.
+Use this template to create a Lua mod for Dungeons of Dredmor. Copy [dse.json](dse.json) and [main.lua](main.lua), give your mod a unique ID and replace the sample behavior with your own.
+
+The working example, **Trail Counter**, records moves and requests one zorkmid every fifth move. It shows how to subscribe to events, save a counter and check whether the game applied a reward. Its only permission is **player.gold**.
 
 ## First test
 
