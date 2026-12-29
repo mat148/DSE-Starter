@@ -1,42 +1,36 @@
-# DSE Starter · Trail Counter 1.0.0
+# DSE Starter 1.1.0
 
-Use this template to create a Lua mod for Dungeons of Dredmor. Copy [dse.json](dse.json) and [main.lua](main.lua), give your mod a unique ID and replace the sample behavior with your own.
+Use this two-file template to create a Lua mod for [Dredmor Script Extender](https://github.com/mat148/DSE). The template writes a message to Activity when DSE connects to a character. It requests no gameplay permissions and makes no changes to the character.
 
-The working example, **Trail Counter**, records moves and requests one zorkmid every fifth move. It shows how to subscribe to events, save a counter and check whether the game applied a reward. Its only permission is **player.gold**.
+## Create your mod
 
-## First test
+1. In DSE choose **Open folder**. Create a folder for your project, such as `my-first-mod`.
+2. Copy [dse.json](dse.json) and [main.lua](main.lua) directly into that folder.
+3. In dse.json set `id` to `my-first-mod`, choose a display name, and update the version and description. Keep the permissions list empty until your mod needs a specific action.
+4. In main.lua change the message to something recognizable. Keep the session.start handler for your first test.
+5. Refresh DSE, enable your project and start monitoring at the main menu. Load a disposable character and look for your message in **Activity**.
 
-Install [DSE](https://github.com/mat148/DSE) and use a disposable character. Choose **Open folder**, create a folder called trail-counter and copy [dse.json](dse.json) and [main.lua](main.lua) directly into it. Select **Refresh**, review **Details**, enable Trail Counter alone and start monitoring at the main menu.
+## Add your first behavior
 
-1. Move one tile at a time, pausing between steps. Watch Activity for the count and destination. Waiting in place should not increase the count.
-2. On move five, look for a balance result or an explicit reason the request was refused. A queued request can still fail.
-3. Save while connected after move seven. Wait for the checkpoint, stop and reload that save with DSE running. Three more recorded moves should reach ten. Check Activity if the checkpoint did not match.
-
-## Make it yours
-
-Copy the folder. Change the ID and display name in dse.json before refreshing, since duplicate IDs are blocked. Keep permissions limited to actions you actually call. To change the interval to three moves, replace `n % 5 == 0` with `n % 3 == 0` and update the description. Stop monitoring before editing and approve the changed package.
-
-In main.lua, player.moved reads the stored counter with dse.get and writes it with dse.set. The modulo check controls when to request gold. The action.result handler logs the eventual outcome. If you add other actions, filter results by action before interpreting them as a gold balance.
-
-Disable Trail Counter and refresh after moving its folder out of Mods. Gold already saved remains on the character. See the [Lua reference](https://github.com/mat148/DSE/blob/main/docs/MODDING.md) for limits and other events.
+Choose an event from the [Lua API](https://github.com/mat148/DSE/blob/main/docs/MODDING.md). Add a handler that logs the event before introducing any changes to the game. Stop monitoring before editing, then refresh and re-enable the updated package. Use the [Arcane Workshop walkthrough](https://github.com/mat148/DSE-Arcane-Workshop/blob/main/WALKTHROUGH.md) for a complete playable example.
 
 ## Package from source
 
-Use [DSE 0.38 alpha](https://github.com/mat148/DSE) with an independent backup and a disposable character. From this repository's root, create a ZIP with the following files at its top level. Use a fresh output file to avoid retaining old entries.
+Use [DSE 0.38 alpha](https://github.com/mat148/DSE) with an independent backup and a disposable character. From this repository's root, create a ZIP with the following files at its top level. These commands package the unmodified template. For your project, change the ZIP name and include any declared artwork. Use a fresh output file to avoid retaining old entries.
 
 **Windows PowerShell**
 
 ```powershell
-Compress-Archive -Path dse.json, main.lua, README.md -DestinationPath DSE-Starter-1.0.0.zip
+Compress-Archive -Path dse.json, main.lua, README.md -DestinationPath DSE-Starter-1.1.0.zip
 ```
 
 **macOS or Linux**
 
 ```sh
-zip -X DSE-Starter-1.0.0.zip dse.json main.lua README.md
+zip -X DSE-Starter-1.1.0.zip dse.json main.lua README.md
 ```
 
-In DSE select **Add ZIP**, choose `DSE-Starter-1.0.0.zip`, inspect **Details** and enable the package. Start monitoring at the main menu. To work from source instead, copy those same files into `Mods/trail-counter` and refresh. Keep just one installation per ID.
+In DSE select **Add ZIP**, choose `DSE-Starter-1.1.0.zip`, inspect **Details** and enable the package. Start monitoring at the main menu. To work from source instead, copy those same files into `Mods/dse-starter` and refresh. Keep just one installation per ID.
 
 ## Contributing
 

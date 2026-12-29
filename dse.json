@@ -1,8 +1,8 @@
 {
   "api": 1,
-  "id": "trail-counter",
-  "name": "Trail Counter",
-  "version": "1.0.0",
-  "description": "Count moves and request one zorkmid every fifth move.",
-  "permissions": ["player.gold"]
+  "id": "dse-starter",
+  "name": "DSE Starter",
+  "version": "1.1.0",
+  "description": "A starting point for your own Lua mod. Logs a message when a character connects.",
+  "permissions": []
 }
