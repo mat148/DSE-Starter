@@ -2,7 +2,9 @@
   "api": 1,
   "id": "dse-starter",
   "name": "DSE Starter",
-  "version": "1.1.0",
-  "description": "A starting point for your own Lua mod. Logs a message when a character connects.",
-  "permissions": []
+  "version": "1.1.1",
+  "description": "A minimal Lua mod template with a session start handler and no gameplay permissions.",
+  "permissions": [],
+  "author": "mat148",
+  "url": "https://github.com/mat148/DSE-Starter"
 }
